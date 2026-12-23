@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> · <a href="demo.html"><b>▶ Demo</b></a> · <a href="#快速接入">快速接入</a> · <a href="#选项">选项</a> · <a href="#api">API</a>
+  <a href="README.md">English</a> · <a href="https://413026596-tech.github.io/ringdot/"><b>▶ Live demo</b></a> · <a href="#快速接入">快速接入</a> · <a href="#选项">选项</a> · <a href="#api">API</a>
 </p>
 
 ![RingDot 演示：滑过按钮、输入框与磁吸按钮](assets/demo.gif)

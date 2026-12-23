@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <a href="demo.html"><b>▶ Demo</b></a> · <a href="README.zh-CN.md">中文说明</a> · <a href="#quick-start">Quick start</a> · <a href="#options">Options</a> · <a href="#api">API</a>
+  <a href="https://413026596-tech.github.io/ringdot/"><b>▶ Live demo</b></a> · <a href="README.zh-CN.md">中文说明</a> · <a href="#quick-start">Quick start</a> · <a href="#options">Options</a> · <a href="#api">API</a>
 </p>
 
 ![RingDot demo — moving over a button, a text input and a magnetic button](assets/demo.gif)
@@ -158,7 +158,7 @@ Modern browsers — Chrome, Edge, Safari and Firefox from the last two years. Us
 |---|---|
 | `ringdot.js` | The whole component: styles, DOM, behavior, API. (~14 KB, unminified) |
 | `ringdot.css` | Optional external stylesheet, identical to what `ringdot.js` injects. |
-| `demo.html` | Standalone demo — controls, text fields, magnetic buttons, live theming. Open it directly in a browser. |
+| `demo.html` | Standalone demo (also live at the link above) — controls, text fields, magnetic buttons, live theming. Open it directly in a browser. |
 | `assets/` | Cover, demo GIF and screenshots used in this README. |
 | `README.zh-CN.md` | 中文说明. |
 | `LICENSE` | MIT. |
