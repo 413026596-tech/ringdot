@@ -1,0 +1,40 @@
+/* RingDot v1.0.0 — 可选外链样式（与 cursor.js 内注入的样式一致）
+ * 用法：
+ *   <link rel="stylesheet" href="cursor.css" data-ringdot>
+ *   <script>window.RingDotConfig = { injectStyle: false };</script>
+ *   <script src="cursor.js"></script>
+ */
+html.ringdot-on, html.ringdot-on body, html.ringdot-on body *{cursor:none}
+html.ringdot-on textarea, html.ringdot-on [contenteditable=""], html.ringdot-on [contenteditable="true"],
+html.ringdot-on input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="color"]):not([type="file"]){cursor:text}
+.ringdot{
+  --ringdot-color:#1234C8;--ringdot-ring-size:32px;--ringdot-dot-size:8px;--ringdot-arrow-size:18px;--ringdot-z:2147483000;
+  --ringdot-ease:cubic-bezier(.22,1,.36,1);--ringdot-snap:cubic-bezier(.22,.61,.36,1);
+  --ringdot-ring-color:rgba(18,52,200,.45);--ringdot-ring-hover-color:rgba(18,52,200,.6);--ringdot-ring-bg:rgba(18,52,200,.06);
+  position:fixed;top:0;left:0;z-index:var(--ringdot-z);pointer-events:none;display:none;
+  opacity:0;transition:opacity .3s var(--ringdot-ease);
+}
+html.ringdot-on .ringdot{display:block}
+.ringdot.is-visible{opacity:1}
+.ringdot.is-hidden{opacity:0}
+.ringdot-arrow{position:fixed;top:0;left:0;width:var(--ringdot-arrow-size);height:var(--ringdot-arrow-size);margin:-2px 0 0 -2px;color:var(--ringdot-color);will-change:transform}
+.ringdot-arrow svg{display:block;width:100%;height:100%;transition:opacity .25s var(--ringdot-ease),transform .25s var(--ringdot-ease);transform-origin:6px 6px}
+.ringdot.is-hover .ringdot-arrow svg{opacity:0;transform:scale(.4)}
+.ringdot-ring{position:fixed;top:0;left:0;will-change:transform}
+.ringdot-ring-circle{
+  width:var(--ringdot-ring-size);height:var(--ringdot-ring-size);
+  margin:calc(var(--ringdot-ring-size) * -0.5) 0 0 calc(var(--ringdot-ring-size) * -0.5);
+  border-radius:999px;border:1.5px solid var(--ringdot-ring-color);opacity:0;transform:scale(.5);
+  transition:width .3s var(--ringdot-snap),height .3s var(--ringdot-snap),margin .3s var(--ringdot-snap),background-color .25s var(--ringdot-ease),border-color .25s var(--ringdot-ease),opacity .25s var(--ringdot-ease),transform .3s var(--ringdot-snap);
+}
+.ringdot.is-hover .ringdot-ring-circle{opacity:1;transform:scale(1);background:var(--ringdot-ring-bg);border-color:var(--ringdot-ring-hover-color)}
+.ringdot.is-down .ringdot-ring-circle{transform:scale(.86)}
+.ringdot-dot{
+  position:fixed;top:0;left:0;width:var(--ringdot-dot-size);height:var(--ringdot-dot-size);
+  margin:calc(var(--ringdot-dot-size) * -0.5) 0 0 calc(var(--ringdot-dot-size) * -0.5);
+  border-radius:999px;background:var(--ringdot-color);opacity:0;transition:opacity .25s var(--ringdot-ease);will-change:transform;
+}
+.ringdot.is-hover .ringdot-dot{opacity:1}
+@media (prefers-reduced-motion: reduce){
+  .ringdot-arrow svg,.ringdot-ring-circle,.ringdot-dot{transition:none}
+}

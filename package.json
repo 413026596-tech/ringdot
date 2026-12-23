@@ -1,0 +1,35 @@
+{
+  "name": "ringdot",
+  "version": "1.0.0",
+  "description": "A tiny zero-dependency custom cursor: arrow + trailing ring + hover dot, with text-input fallback and magnetic buttons.",
+  "main": "ringdot.js",
+  "files": [
+    "ringdot.js",
+    "ringdot.css",
+    "demo.html",
+    "README.md",
+    "README.zh-CN.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "assets"
+  ],
+  "keywords": [
+    "cursor",
+    "custom-cursor",
+    "pointer",
+    "ui",
+    "magnetic-buttons",
+    "vanilla-js",
+    "zero-dependencies"
+  ],
+  "license": "MIT",
+  "author": "Chris You (游延轶)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/413026596-tech/ringdot.git"
+  },
+  "homepage": "https://github.com/413026596-tech/ringdot#readme",
+  "bugs": {
+    "url": "https://github.com/413026596-tech/ringdot/issues"
+  }
+}

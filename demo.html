@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RingDot · Custom cursor component demo</title>
+<style>
+  :root{
+    --ink:#111318;--ink-soft:#3f4450;--muted:#7b808c;--line:#e3e4e8;--card:#ffffff;--paper:#f4f4f1;
+    --accent:#1234C8;--ease:cubic-bezier(.22,1,.36,1);--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  html.dark{--ink:#f2f2f0;--ink-soft:#c9c9c4;--muted:#9b9b94;--line:#2a2b31;--card:#1b1c21;--paper:#0e0f13;--accent:#6d8dff}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.6;transition:background-color .3s var(--ease),color .3s var(--ease)}
+  a{color:var(--accent)}
+  .wrap{max-width:980px;margin:0 auto;padding:56px 24px 96px}
+  .top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:8px}
+  h1{font-size:34px;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
+  h1 small{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--accent);vertical-align:middle;margin-left:10px}
+  .lead{margin:0;color:var(--ink-soft);font-size:15px;max-width:660px}
+  .ghost{border:1px solid var(--line);background:var(--card);color:var(--ink-soft);border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer;transition:border-color .25s var(--ease),color .25s var(--ease)}
+  .ghost:hover{border-color:var(--ink-soft);color:var(--ink)}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:34px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
+  .panel.wide{grid-column:1/-1}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--muted);display:block;margin-bottom:12px}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:10px 18px;font:inherit;font-size:14px;font-weight:600;border:1px solid transparent;cursor:pointer;transition:background-color .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease),opacity .25s var(--ease)}
+  .btn-primary{background:var(--ink);color:var(--paper)}
+  .btn-outline{border-color:var(--line);color:var(--ink);background:transparent}
+  .btn-outline:hover{border-color:var(--ink-soft)}
+  .btn[disabled]{opacity:.45}
+  .chip{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--ink-soft);background:var(--card)}
+  .sw{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-soft)}
+  .sw i{position:relative;width:38px;height:22px;border-radius:999px;background:var(--line);transition:background-color .25s var(--ease);flex:none}
+  .sw i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .25s var(--ease)}
+  .sw[aria-checked="true"] i{background:var(--accent)}
+  .sw[aria-checked="true"] i::after{transform:translateX(16px)}
+  input[type="text"],select,textarea{font:inherit;font-size:13.5px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 10px;outline:none;transition:border-color .25s var(--ease)}
+  input[type="text"]:focus,select:focus,textarea:focus{border-color:var(--accent)}
+  input[type="text"]{width:200px}
+  textarea{width:100%;min-height:64px;resize:vertical;display:block}
+  input[type="range"]{width:160px}
+  .hovercard{border:1px dashed var(--line);border-radius:10px;padding:14px;font-size:13px;color:var(--ink-soft);transition:border-color .25s var(--ease)}
+  .hovercard:hover{border-color:var(--accent)}
+  .note{margin:10px 0 0;font-family:var(--mono);font-size:11px;line-height:1.7;color:var(--muted)}
+  .swatches{display:flex;gap:8px;flex-wrap:wrap}
+  .dotbtn{width:26px;height:26px;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 2px var(--card);cursor:pointer;transition:transform .2s var(--ease)}
+  .dotbtn.is-on{border-color:var(--ink)}
+  .dotbtn:hover{transform:scale(1.1)}
+  .status{display:flex;align-items:center;gap:8px;margin-top:22px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+  .status b{color:var(--accent);font-weight:600;min-width:110px}
+  .foot{margin-top:44px;font-family:var(--mono);font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+  @media (max-width:720px){.grid{grid-template-columns:1fr}.wrap{padding:36px 16px 72px}h1{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>RingDot <small>v1.0.0</small></h1>
+      <p class="lead">A tiny custom cursor: arrow + trailing ring + hover dot, with text-input fallback and magnetic buttons. Zero dependencies, no build step — one <code>&lt;script src="ringdot.js"&gt;</code> is all it takes.</p>
+    </div>
+    <button type="button" class="ghost" id="darkBtn">Toggle dark</button>
+  </div>
+
+  <div class="grid">
+    <!-- 01 basic controls -->
+    <section class="panel wide">
+      <span class="kicker">01 · HOVER STATES — button / link / chip / switch / select / checkbox / range</span>
+      <div class="row" style="margin-bottom:12px">
+        <button type="button" class="btn btn-primary">Primary</button>
+        <button type="button" class="btn btn-outline">Secondary</button>
+        <button type="button" class="btn btn-outline" disabled>Disabled</button>
+        <a href="#top" onclick="return false">A text link</a>
+        <span class="chip">chip label</span>
+        <button type="button" class="sw" role="switch" aria-checked="true" id="sw"><i></i>Switch</button>
+      </div>
+      <div class="row" style="margin-bottom:12px">
+        <select aria-label="Select example"><option>Select option A</option><option>Select option B</option></select>
+        <label class="sw" style="cursor:default"><input type="checkbox" checked> Checkbox (label)</label>
+        <input type="range" min="0" max="100" value="42" aria-label="Range example">
+      </div>
+      <div class="row">
+        <div class="hovercard" data-cursor="hover">Any card with <code>data-cursor="hover"</code> triggers the hover ring too</div>
+      </div>
+      <p class="note">On interactive elements: arrow fades out → 32px ring (0.4 follow damping) + center dot; press shrinks the ring to 0.86.</p>
+    </section>
+
+    <!-- 02 text fields -->
+    <section class="panel">
+      <span class="kicker">02 · TEXT FIELDS — hand back to the native caret</span>
+      <div class="row" style="margin-bottom:10px"><input type="text" placeholder="Type here to try" aria-label="Text input example"></div>
+      <textarea placeholder="textarea behaves the same: custom cursor hides, native text cursor returns" aria-label="Textarea example"></textarea>
+    </section>
+
+    <!-- 03 magnet -->
+    <section class="panel">
+      <span class="kicker">03 · MAGNETIC BUTTONS (data-magnet)</span>
+      <div class="row" style="min-height:46px">
+        <button type="button" class="btn btn-primary" data-magnet>Magnet</button>
+        <button type="button" class="btn btn-outline" data-magnet>Another one</button>
+      </div>
+      <p class="note">While the pointer moves inside, the button leans toward it (0.12x / 0.18y) and springs back on leave. Can be turned off.</p>
+    </section>
+
+    <!-- 04 runtime settings -->
+    <section class="panel wide">
+      <span class="kicker">04 · RUNTIME SETTINGS (RingDot.setOptions)</span>
+      <div class="row" style="gap:22px">
+        <span class="sw" style="gap:10px">Color
+          <span class="swatches" id="swatches">
+            <button type="button" class="dotbtn is-on" data-color="#1234C8" style="background:#1234C8" aria-label="Cobalt"></button>
+            <button type="button" class="dotbtn" data-color="#111827" style="background:#111827" aria-label="Ink"></button>
+            <button type="button" class="dotbtn" data-color="#F97316" style="background:#F97316" aria-label="Orange"></button>
+            <button type="button" class="dotbtn" data-color="#059669" style="background:#059669" aria-label="Green"></button>
+          </span>
+        </span>
+        <span class="sw">Ring size
+          <span class="row" style="gap:6px">
+            <button type="button" class="ghost" data-ring="24">24</button>
+            <button type="button" class="ghost is-on" data-ring="32" style="border-color:var(--ink-soft);color:var(--ink)">32</button>
+            <button type="button" class="ghost" data-ring="40">40</button>
+          </span>
+        </span>
+        <button type="button" class="sw" role="switch" aria-checked="true" id="mgSw"><i></i>Magnet</button>
+        <button type="button" class="sw" role="switch" aria-checked="true" id="onSw"><i></i>Cursor enabled</button>
+      </div>
+      <div class="status"><span>State</span><b id="stateTxt">booting…</b></div>
+    </section>
+  </div>
+
+  <p class="foot">RingDot v1.0.0 · only active on (pointer: fine) without prefers-reduced-motion; touch devices are skipped automatically.</p>
+</div>
+
+<script src="ringdot.js"></script>
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+
+  /* dark */
+  document.getElementById("darkBtn").addEventListener("click", function () {
+    root.classList.toggle("dark");
+  });
+
+  /* color */
+  var sw = document.getElementById("swatches");
+  sw.addEventListener("click", function (e) {
+    var b = e.target.closest(".dotbtn");
+    if (!b) return;
+    sw.querySelectorAll(".dotbtn").forEach(function (x) { x.classList.remove("is-on"); });
+    b.classList.add("is-on");
+    window.RingDot.setOptions({ color: b.getAttribute("data-color") });
+  });
+
+  /* ring size */
+  document.querySelectorAll("[data-ring]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll("[data-ring]").forEach(function (x) {
+        x.classList.remove("is-on");
+        x.style.borderColor = ""; x.style.color = "";
+      });
+      b.classList.add("is-on");
+      b.style.borderColor = "var(--ink-soft)"; b.style.color = "var(--ink)";
+      var n = +b.getAttribute("data-ring");
+      window.RingDot.setOptions({ ringSize: n, dotSize: Math.round(n / 4) });
+    });
+  });
+
+  /* switches */
+  function bindSwitch(id, fn) {
+    var el = document.getElementById(id);
+    el.addEventListener("click", function () {
+      var on = el.getAttribute("aria-checked") !== "true";
+      el.setAttribute("aria-checked", on ? "true" : "false");
+      fn(on);
+    });
+  }
+  bindSwitch("mgSw", function (on) { window.RingDot.setOptions({ magnet: on }); });
+  bindSwitch("onSw", function (on) {
+    window.RingDot.setOptions({ disabled: !on });
+    if (!on) document.getElementById("stateTxt").textContent = "off — native cursor";
+  });
+
+  /* state readout */
+  var txt = document.getElementById("stateTxt");
+  function render() {
+    var c = document.getElementById("ringdot");
+    var s = "native";
+    if (root.classList.contains("ringdot-on") && c) {
+      if (!c.classList.contains("is-visible")) s = "idle";
+      else if (c.classList.contains("is-hidden")) s = "text field → native";
+      else if (c.classList.contains("is-hover")) s = "hover → ring + dot";
+      else s = "following";
+    }
+    txt.textContent = s;
+    requestAnimationFrame(render);
+  }
+  render();
+})();
+</script>
+</body>
+</html>
