@@ -159,8 +159,10 @@ Modern browsers — Chrome, Edge, Safari and Firefox from the last two years. Us
 | `ringdot.js` | The whole component: styles, DOM, behavior, API. (~14 KB, unminified) |
 | `ringdot.css` | Optional external stylesheet, identical to what `ringdot.js` injects. |
 | `demo.html` | Standalone demo (also live at the link above) — controls, text fields, magnetic buttons, live theming. Open it directly in a browser. |
+| `index.html` | GitHub Pages entry — redirects to `demo.html`. |
 | `assets/` | Cover, demo GIF and screenshots used in this README. |
 | `README.zh-CN.md` | 中文说明. |
+| `CHANGELOG.md` | Release notes. |
 | `LICENSE` | MIT. |
 
 ## Local demo

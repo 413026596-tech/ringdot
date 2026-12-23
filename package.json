@@ -11,7 +11,8 @@
     "README.zh-CN.md",
     "CHANGELOG.md",
     "LICENSE",
-    "assets"
+    "assets",
+    "index.html"
   ],
   "keywords": [
     "cursor",

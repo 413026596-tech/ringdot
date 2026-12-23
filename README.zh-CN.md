@@ -159,8 +159,10 @@ RingDot.init(opts);  // 手动初始化 / 重新初始化
 | `ringdot.js` | 全部组件：样式 + DOM + 行为 + API（约 14 KB，未压缩） |
 | `ringdot.css` | 可选外链样式，与 JS 内注入的逐字节一致 |
 | `demo.html` | 独立演示页——控件、输入框、磁吸按钮、实时换肤，双击即可打开 |
+| `index.html` | GitHub Pages 入口——跳转到 `demo.html` |
 | `assets/` | 封面图、演示 GIF、截图 |
 | `README.md` | English README |
+| `CHANGELOG.md` | 更新记录 |
 | `LICENSE` | MIT |
 
 ## 本地看 Demo
